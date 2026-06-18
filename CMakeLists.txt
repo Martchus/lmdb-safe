@@ -45,25 +45,19 @@ set(Boost_USE_MULTITHREADED ON)
 if (BOOST_STATIC_LINKAGE)
     set(Boost_USE_STATIC_LIBS ON)
 endif ()
-set(BOOST_ARGS "REQUIRED;COMPONENTS;serialization;iostreams")
-use_package(
-    TARGET_NAME
-    Boost::iostreams
-    PACKAGE_NAME
-    Boost
-    PACKAGE_ARGS
-    "${BOOST_ARGS}"
-    LIBRARIES_VARIABLE
-    "TEST_LIBRARIES")
-use_package(
-    TARGET_NAME
-    Boost::serialization
-    PACKAGE_NAME
-    Boost
-    PACKAGE_ARGS
-    "${BOOST_ARGS}"
-    LIBRARIES_VARIABLE
-    "TEST_LIBRARIES")
+set(BOOST_COMPONENTS iostreams serialization)
+set(BOOST_ARGS REQUIRED COMPONENTS ${BOOST_COMPONENTS})
+foreach (BOOST_COMPONENT ${BOOST_COMPONENTS})
+    use_package(
+        TARGET_NAME
+        Boost::${BOOST_COMPONENT}
+        PACKAGE_NAME
+        Boost
+        PACKAGE_ARGS
+        "${BOOST_ARGS}"
+        LIBRARIES_VARIABLE
+        "TEST_LIBRARIES")
+endforeach ()
 
 # find catch2 (required by tests)
 use_package(TARGET_NAME Catch2::Catch2 PACKAGE_NAME Catch2 LIBRARIES_VARIABLE "TEST_LIBRARIES")
